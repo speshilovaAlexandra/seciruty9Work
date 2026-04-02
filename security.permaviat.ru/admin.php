@@ -1,18 +1,12 @@
 <?php
-	session_start();
+    include("./settings/jwt.php");
 	include("./settings/connect_datebase.php");
-	
-	if (isset($_SESSION['user'])) {
-		if($_SESSION['user'] != -1) {
-			$user_query = $mysqli->query("SELECT * FROM `users` WHERE `id` = ".$_SESSION['user']); // проверяем
-			while($user_read = $user_query->fetch_row()) {
-				if($user_read[3] == 0) header("Location: index.php");
-			}
-		} else header("Location: login.php");
- 	} else {
-		header("Location: login.php");
-		echo "Пользователя не существует";
-	}
+    $user = get_user_from_jwt();
+
+    if (isset($user['roll']) && $user['roll'] == 0) {
+        header("Location: user.php");
+        exit;
+    }
 ?>
 <!DOCTYPE HTML>
 <html>
